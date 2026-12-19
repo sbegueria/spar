@@ -5,6 +5,6 @@ bibentry(
   year    = "2026",
   note    = "R package version 0.2.0",
   url     = "https://github.com/sbegueria/spar",
-  # TODO: add the Zenodo DOI of the release here (doi = "10.5281/zenodo.XXXXXXX")
+  doi     = "10.5281/zenodo.25402119",
   header  = "To cite spar in publications, please use:"
 )

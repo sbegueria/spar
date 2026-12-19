@@ -4,8 +4,8 @@ type: software
 title: "spar: Sparse, Out-of-Core 3D Arrays with In-Place Morphology and Segmentation"
 version: 0.2.0
 date-released: 2026-12-19
-# TODO: add the Zenodo DOI once the release is archived, e.g.
-# doi: 10.5281/zenodo.XXXXXXX
+# Concept DOI, which resolves to the latest archived version.
+doi: 10.5281/zenodo.25402119
 license: GPL-3.0-only
 repository-code: "https://github.com/sbegueria/spar"
 authors:
