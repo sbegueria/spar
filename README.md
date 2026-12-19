@@ -86,7 +86,18 @@ package is attached. Use `base::open()` and `base::close()` for connections.
 
 ## Citation
 
-Run `citation("spar")`, or see `CITATION.cff`. The underlying C storage library
+If you use `spar`, please cite it as:
+
+> Latorre, B. and Beguería, S. (2026). *spar: Sparse, Out-of-Core 3D Arrays with
+> In-Place Morphology and Segmentation*. R package version 0.2.0.
+> <https://doi.org/10.5281/zenodo.25402119>
+
+The DOI resolves to the latest archived version, and each release has its own
+DOI on the Zenodo record. The same citation is available in R with
+`citation("spar")`, with a BibTeX entry, and in machine-readable form in
+[`CITATION.cff`](CITATION.cff).
+
+The underlying C storage library
 was written by Borja Latorre (<https://github.com/B0RJA/spar>). That library is kept
 unchanged in the `legacy/` folder of this repository.
 
