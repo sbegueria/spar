@@ -1,0 +1,64 @@
+# The site does not exist until it is built and published (GitHub Pages).
+url: https://sbegueria.github.io/spar/
+
+template:
+  bootstrap: 5
+
+reference:
+  - title: The spar object
+    contents:
+      - spar
+      - spar-class
+      - initialize,spar-method
+      - coerce-array-spar
+      - as.spar.integer
+      - spar_stream
+      - spar.duplicate
+  - title: Access and inspection
+    contents:
+      - "[,spar-method"
+      - "[<-,spar-method"
+      - dim,spar-method
+      - head,spar-method
+      - show,spar-method
+      - summary,spar-method
+      - size
+      - bsize
+      - seqRead
+  - title: Thresholding and morphology
+    contents:
+      - spar.thres
+      - diamond
+      - erode
+      - dilate
+      - open
+      - close
+  - title: Segmentation and periodic boundaries
+    contents:
+      - segment
+      - periodic
+  - title: Storage management and input/output
+    contents:
+      - optimize_bs
+      - redim
+      - reset
+      - sbind
+      - rm.spar
+      - spar.save
+      - spar.load
+  - title: Package
+    contents:
+      - spar-package
+
+articles:
+  - title: Get started
+    navbar: ~
+    contents:
+      - spar
+  - title: Design and methods
+    navbar: Design and methods
+    contents:
+      - articles/data-structure
+      - articles/morphology
+      - articles/labelling
+      - articles/performance

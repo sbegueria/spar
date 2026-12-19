@@ -1,0 +1,10 @@
+bibentry(
+  bibtype = "Manual",
+  title   = "spar: Sparse, Out-of-Core 3D Arrays with In-Place Morphology and Segmentation",
+  author  = c(person("Borja", "Latorre"), person("Santiago", "Beguería")),
+  year    = "2026",
+  note    = "R package version 0.2.0",
+  url     = "https://github.com/sbegueria/spar",
+  # TODO: add the Zenodo DOI of the release here (doi = "10.5281/zenodo.XXXXXXX")
+  header  = "To cite spar in publications, please use:"
+)

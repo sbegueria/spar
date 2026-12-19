@@ -1,0 +1,34 @@
+Package: spar
+Title: Sparse, Out-of-Core 3D Arrays with In-Place Morphology and Segmentation
+Version: 0.2.0
+Authors@R: c(
+    person("Borja", "Latorre", role = "aut"),
+    person("Santiago", "Beguería", email = "santiago.begueria@csic.es",
+           role = c("aut", "cre")))
+Description: Block-sparse, out-of-core three-dimensional arrays held in
+    C++ memory and mutated in place, avoiding R's copy-on-modify duplication.
+    Provides thresholding, binary mathematical morphology, and 3D
+    connected-component segmentation with per-axis periodic boundaries, plus a
+    streaming (out-of-core) constructor that ingests a cube one slice at a time
+    so it need never be materialised densely. Designed for extracting space-time
+    events from large gridded geophysical fields.
+License: GPL-3
+URL: https://github.com/sbegueria/spar, https://sbegueria.github.io/spar/
+BugReports: https://github.com/sbegueria/spar/issues
+Encoding: UTF-8
+Depends:
+    R (>= 3.5.0)
+Imports:
+    Rcpp,
+    methods
+LinkingTo:
+    Rcpp
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+SystemRequirements: C++17
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2

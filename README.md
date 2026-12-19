@@ -1,64 +1,99 @@
- spar
-=================================================
+# spar
 
-spar is a 3D sparse matrix implementation written in C designed for fast memory read/write. Data is divided into blocks that are compressed when uniform. This allows the representation of matrices with large uniform aggregates (not only sparse). Maximum compression ratio using blocks of size (4x4x4) is 32x with approx 50M/25M read/write access per second for any matrix size. The following matrix data types are supported: char, int, long, float, double.
+<!-- badges: start -->
+<!-- TODO after the first push: R-CMD-check badge and Zenodo DOI badge -->
+<!-- badges: end -->
 
+`spar` provides block-sparse, three-dimensional integer arrays for R that are
+held in C++ memory and modified in place. On top of that storage it implements
+the operations needed to extract events from a gridded space-time field:
+thresholding, binary mathematical morphology (erosion, dilation, opening,
+closing) with an arbitrary structuring element, and labelling of connected
+components in three dimensions, with optional periodic boundaries.
 
-Use
-----------------------
+The array is divided into cubic blocks, and only the blocks that are not uniform
+are allocated. A thresholded field, which is mostly background, therefore takes
+a small fraction of the memory of the dense array, and the operators work on it
+without making copies.
 
-```C
-#include "spar.h"
+Missing cells (`NA`, for example the ocean in a land-only field) are neutral in
+the morphological operators: they are never flagged, and they do not erode the
+cells next to them.
 
-main()
-{
-	// Declare 3D sparse integer matrix
-	sparInt *data;
-	// Supported data types: char int long float double
+`spar` is not specific to any variable. The companion package
+[`segmntr`](https://github.com/sbegueria/segmntr) adds the geophysical layer:
+reading netCDF cubes, computing area, volume and severity of each event on the
+sphere, and mapping.
 
-	// Init data size, block size and default value
-	data = sparIntInit( 1000, 1000, 1000, 4, 0 );
+## Installation
 
-	// Set element
-	sparIntSet( data, 999, 999, 999, 123456 );
-	
-	// Get element
-	printf("data(999,999,999) = %d\n", sparIntGet( data, 999, 999, 999 ));
+`spar` contains C++ code and needs a C++17 compiler (Rtools on Windows, the
+Xcode command line tools on macOS).
 
-	// Memory usage
-	printf("Memory usage of data() = %.1fMB\n", sparIntMemory( data ) / 1024. / 1024. );
-
-	// Change block size
-	sparIntChangeBs( data, 8 );
-	
-	// Resize
-	sparIntResize( data, 2000, 2000, 2000 );
-
-	// Optimize block size
-	sparIntOptimizeBs( data );
-	
-	// Duplicate
-	sparInt *data2;
-	data2 = sparIntDuplicate( data );
-
-	// Free memory
-	sparIntFree( data );
-	sparIntFree( data2 );
-}
+```r
+# install.packages("remotes")
+remotes::install_github("sbegueria/spar")
 ```
 
-Contribute
-----------------------
+## Example
 
-The source file `build\sparTemplate.h` is based on an arbitrary data type. Run the script `build\build.pl` to obtain the library functions for all data types.
+```r
+library(spar)
 
+# A synthetic field: noise plus one anomaly that grows and decays over time
+set.seed(1)
+d <- c(40, 30, 20)
+z <- array(rnorm(prod(d)), d)
+for (t in 1:d[3])
+  z[, , t] <- z[, , t] - 3 * exp(-(t - 10)^2 / 18) *
+    outer(exp(-((1:d[1]) - 20)^2 / 50), exp(-((1:d[2]) - 15)^2 / 50))
 
-Any problems?
--------------
-Feel free to [write an issue](https://github.com/B0RJA/spar/issues) if you have any questions or problems.
+# Values are stored as integers, so scale before constructing the object
+x <- spar(z * 1000)
 
+spar.thres(x, -1280)   # 1 where the value is at or below the threshold, 0 elsewhere
+open(x)                # removes isolated cells and narrow connections
+close(x)               # fills small gaps
+events <- segment(x)   # labels connected components; x now holds the event ids
 
-Copyright and license
----------------------
+head(events[order(-events$size), c("id", "size", "z_min", "z_max")], 3)
+x[, , 10]              # one time slice of the label cube, as a base R array
+```
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version.
+All the operators above modify `x` in place and return nothing useful, except
+`segment()`, which returns one row per event (number of cells, bounding box and
+centroid, in cell indices).
+
+`open()` and `close()` mask the base R functions of the same name while the
+package is attached. Use `base::open()` and `base::close()` for connections.
+
+## Documentation
+
+- Function reference: `help(package = "spar")`.
+- Articles on the data structure, the morphological operators and the labelling
+  are in `vignettes/articles/` and are built into the package website with
+  `pkgdown::build_site()`.
+- A worked example on a synthetic cube is in the vignette
+  `vignette("spar", package = "spar")`.
+
+## Known limitations
+
+- Values are stored as 32-bit integers. Real-valued fields have to be scaled
+  (for example multiplied by 1000) before construction.
+- The operators assume a binary mask with values 0, 1 and `NA`.
+- See `NEWS.md` for a list of known issues in this version.
+
+## Citation
+
+Run `citation("spar")`, or see `CITATION.cff`. The underlying C storage library
+was written by Borja Latorre (<https://github.com/B0RJA/spar>). That library is kept
+unchanged in the `legacy/` folder of this repository.
+
+## Use of AI tools
+
+AI coding assistants were used to help write documentation and tests and to
+review the code. The authors reviewed all the work and are responsible for it.
+
+## Licence
+
+GPL-3. See `LICENSE.md`.
