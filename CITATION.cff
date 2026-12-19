@@ -3,8 +3,7 @@ message: "If you use this software, please cite it as below."
 type: software
 title: "spar: Sparse, Out-of-Core 3D Arrays with In-Place Morphology and Segmentation"
 version: 0.2.0
-# TODO: set to the actual release date
-date-released: 2026-12-18
+date-released: 2026-12-19
 # TODO: add the Zenodo DOI once the release is archived, e.g.
 # doi: 10.5281/zenodo.XXXXXXX
 license: GPL-3.0-only
