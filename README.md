@@ -1,7 +1,8 @@
-# spar
+# spar <img src="man/figures/logo.png" align="right" height="139" alt="spar logo" />
 
 <!-- badges: start -->
-<!-- TODO after the first push: R-CMD-check badge and Zenodo DOI badge -->
+[![R-CMD-check](https://github.com/sbegueria/spar/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sbegueria/spar/actions/workflows/R-CMD-check.yaml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25402119.svg)](https://doi.org/10.5281/zenodo.25402119)
 <!-- badges: end -->
 
 `spar` provides block-sparse, three-dimensional integer arrays for R that are
