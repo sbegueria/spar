@@ -1,0 +1,13 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  articles/data-structure: data-structure.html
+  articles/labelling: labelling.html
+  articles/morphology: morphology.html
+  articles/performance: performance.html
+  spar: spar.html
+last_built: 2026-12-19T08:45Z
+urls:
+  reference: https://sbegueria.github.io/spar/reference
+  article: https://sbegueria.github.io/spar/articles
